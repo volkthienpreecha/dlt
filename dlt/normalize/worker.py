@@ -138,6 +138,8 @@ def w_normalize_files(
                     f"A file format for table {table_name} was specified to {file_format} in the"
                     f" resource so {config_loader_file_format} format being used."
                 )
+            elif config.loader_file_format:
+                config_loader_file_format = config.loader_file_format
 
             if config_loader_file_format and best_writer_spec is None:
                 # force file format

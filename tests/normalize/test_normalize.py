@@ -818,6 +818,26 @@ def normalize_pending(normalize: Normalize, schema: Schema = None) -> str:
     return load_id
 
 
+def test_normalize_loader_file_format_config(raw_normalize: Normalize) -> None:
+    raw_normalize.config.loader_file_format = "insert_values"
+
+    extract_items(raw_normalize.normalize_storage, [{"foo": 1}], Schema("format_config"), "items")
+    load_id = normalize_pending(raw_normalize)
+
+    expect_load_package(raw_normalize.load_storage, "insert_values", load_id, ["items"])
+
+
+def test_table_file_format_precedes_normalize_config(raw_normalize: Normalize) -> None:
+    raw_normalize.config.loader_file_format = "insert_values"
+    schema = Schema("format_precedence")
+    schema.update_table(new_table("items", file_format="jsonl"))
+
+    extract_items(raw_normalize.normalize_storage, [{"foo": 1}], schema, "items")
+    load_id = normalize_pending(raw_normalize)
+
+    expect_load_package(raw_normalize.load_storage, "jsonl", load_id, ["items"])
+
+
 def extract_cases(normalize: Normalize, cases: Sequence[str], batch_size: int = 10) -> str:
     items: List[StrAny] = []
     for case in cases:

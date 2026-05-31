@@ -9,6 +9,7 @@ from dlt.common.storages import (
     NormalizeStorageConfiguration,
     SchemaStorageConfiguration,
 )
+from dlt.common.typing import TLoaderFileFormat
 
 
 @configspec
@@ -22,6 +23,7 @@ class ItemsNormalizerConfiguration(BaseConfiguration):
 @configspec
 class NormalizeConfiguration(PoolRunnerConfiguration):
     pool_type: TPoolType = "process"
+    loader_file_format: TLoaderFileFormat = None
     destination_capabilities: DestinationCapabilitiesContext = None  # injectable
     _schema_storage_config: SchemaStorageConfiguration = None
     _normalize_storage_config: NormalizeStorageConfiguration = None
